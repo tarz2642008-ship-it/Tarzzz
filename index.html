@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarz Store — Premium Digital Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:#03050d;
+  --surface:#080d1a;
+  --card:#0b1122;
+  --card2:#0e1529;
+  --blue:#1d6ef5;
+  --blue2:#4d94ff;
+  --cyan:#00d4ff;
+  --text:#eef2ff;
+  --text2:#6b7fa3;
+  --green:#00e5a0;
+  --gold:#f5c842;
+  --border:rgba(255,255,255,.05);
+  --glow:#1d6ef5;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ── AMBIENT CANVAS ── */
+#canvas{
+  position:fixed;inset:0;z-index:0;
+  pointer-events:none;
+}
+
+/* ── NOISE GRAIN ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:1;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+  opacity:.6;
+  pointer-events:none;
+}
+
+/* ── GRID ── */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(29,110,245,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(29,110,245,.04) 1px,transparent 1px);
+  background-size:50px 50px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
+  pointer-events:none;
+}
+
+/* ── WRAPPER ── */
+.wrapper{position:relative;z-index:2;}
+
+/* ── HEADER ── */
+header{
+  width:100%;
+  padding:16px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;top:0;z-index:999;
+  background:rgba(3,5,13,.82);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  animation:slideDown .5s ease both;
+}
+
+@keyframes slideDown{
+  from{transform:translateY(-100%);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+header::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),var(--blue),transparent);
+  opacity:.5;
+  animation:shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer{
+  0%,100%{opacity:.3;}
+  50%{opacity:.8;}
+}
+
+.logo{display:flex;align-items:center;gap:14px;}
+
+.logo-icon{
+  width:48px;height:48px;
+  border-radius:14px;
+  border:1px solid rgba(29,110,245,.4);
+  overflow:hidden;
+  box-shadow:0 0 20px rgba(29,110,245,.3),inset 0 0 20px rgba(29,110,245,.05);
+  flex-shrink:0;
+  background:rgba(29,110,245,.1);
+  display:flex;align-items:center;justify-content:center;
+  animation:pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow{
+  0%,100%{box-shadow:0 0 20px rgba(29,110,245,.3),inset 0 0 20px rgba(29,110,245,.05);}
+  50%{box-shadow:0 0 35px rgba(29,110,245,.6),inset 0 0 30px rgba(29,110,245,.1);}
+}
+
+.logo-icon img{width:100%;height:100%;object-fit:cover;}
+
+.logo-name{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.5rem;
+  font-weight:900;
+  letter-spacing:2px;
+  background:linear-gradient(135deg,#fff 30%,var(--cyan));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.logo-sub{
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--text2);
+  margin-top:2px;
+  text-transform:uppercase;
+}
+
+/* STATUS */
+.status-pill{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(0,229,160,.07);
+  border:1px solid rgba(0,229,160,.2);
+  border-radius:999px;
+  padding:8px 16px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--green);
+  letter-spacing:1.5px;
+}
+
+.dot{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 8px var(--green);
+  animation:blink 2s ease-in-out infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:.5;transform:scale(1.4);}
+}
+
+/* ── HERO ── */
+.hero{
+  text-align:center;
+  padding:60px 7% 60px;
+}
+
+
+.hero h2{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(2.4rem,6vw,4.2rem);
+  font-weight:900;
+  line-height:1.1;
+  background:linear-gradient(135deg,#fff 20%,var(--blue2) 60%,var(--cyan));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:fadeUp .7s .1s ease both;
+}
+
+.hero p{
+  color:var(--text2);
+  font-size:1rem;
+  margin-top:16px;
+  max-width:480px;
+  margin-inline:auto;
+  animation:fadeUp .7s .2s ease both;
+}
+
+/* ── TYPING CURSOR ── */
+.cursor{
+  display:inline-block;
+  width:2px;height:1em;
+  background:var(--cyan);
+  vertical-align:middle;
+  margin-left:2px;
+  animation:cursor-blink .7s step-end infinite;
+}
+
+@keyframes cursor-blink{0%,100%{opacity:1;}50%{opacity:0;}}
+
+/* ── STATS ── */
+.stats{
+  display:flex;justify-content:center;gap:40px;
+  margin-top:44px;
+  animation:fadeUp .7s .3s ease both;
+}
+
+.stat{text-align:center;position:relative;}
+
+.stat::after{
+  content:'';
+  position:absolute;
+  right:-20px;top:50%;transform:translateY(-50%);
+  width:1px;height:30px;
+  background:var(--border);
+}
+
+.stat:last-child::after{display:none;}
+
+.stat-num{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.6rem;
+  font-weight:900;
+  color:var(--blue2);
+  transition:color .3s;
+}
+
+.stat:hover .stat-num{color:var(--cyan);}
+
+.stat-label{
+  font-size:10px;
+  color:var(--text2);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-top:4px;
+}
+
+/* ── TABS ── */
+.tabs-wrap{
+  display:flex;justify-content:center;
+  margin:0 7% 36px;
+  animation:fadeUp .7s .35s ease both;
+}
+
+.tabs{
+  display:inline-flex;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:5px;
+  gap:4px;
+  position:relative;
+}
+
+/* Sliding indicator */
+.tab-indicator{
+  position:absolute;
+  top:5px;bottom:5px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  box-shadow:0 0 24px rgba(29,110,245,.4);
+  transition:.35s cubic-bezier(.4,0,.2,1);
+  z-index:0;
+  pointer-events:none;
+}
+
+.tab-btn{
+  border:none;
+  padding:11px 34px;
+  border-radius:12px;
+  background:transparent;
+  color:var(--text2);
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:600;
+  font-size:.9rem;
+  cursor:pointer;
+  transition:color .3s;
+  letter-spacing:.5px;
+  position:relative;
+  z-index:1;
+}
+
+.tab-btn.active{color:#fff;}
+.tab-btn:not(.active):hover{color:var(--text);}
+
+/* ── PRODUCTS SECTION ── */
+.products{padding:0 7% 80px;}
+
+.tab-content{
+  display:none;
+  animation:fadeUp .4s ease both;
+}
+.tab-content.active{display:block;}
+
+/* ── GRID ── */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+/* ── CARD ── */
+.card{
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  transition:.35s cubic-bezier(.25,.8,.25,1);
+  position:relative;
+  overflow:hidden;
+  opacity:0;
+  transform:translateY(24px);
+}
+
+/* Card shimmer border on hover */
+.card::after{
+  content:'';
+  position:absolute;inset:-1px;
+  border-radius:22px;
+  background:linear-gradient(135deg,transparent 40%,rgba(29,110,245,.25),transparent 60%);
+  opacity:0;
+  transition:.4s;
+  pointer-events:none;
+  z-index:0;
+}
+
+.card:hover::after{opacity:1;}
+
+.card.visible{
+  animation:cardIn .5s ease forwards;
+}
+
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.card::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(circle at 30% 0%,rgba(29,110,245,.08),transparent 60%);
+  pointer-events:none;
+  transition:.35s;
+}
+
+.card:hover{
+  transform:translateY(-8px) scale(1.01);
+  border-color:rgba(29,110,245,.5);
+  box-shadow:0 20px 60px rgba(29,110,245,.15),0 0 0 1px rgba(29,110,245,.2);
+}
+
+.card:hover::before{
+  background:radial-gradient(circle at 30% 0%,rgba(29,110,245,.14),transparent 60%);
+}
+
+/* BADGE */
+.card-badge{
+  position:absolute;top:22px;right:22px;z-index:2;
+  background:linear-gradient(135deg,var(--gold),#f58f1d);
+  color:#000;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  padding:4px 10px;
+  border-radius:999px;
+  text-transform:uppercase;
+}
+
+/* PLATFORM LABEL */
+.platform-label{
+  position:absolute;top:10px;left:10px;z-index:3;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.2px;
+  padding:3px 9px;
+  border-radius:6px;
+  text-transform:uppercase;
+  backdrop-filter:blur(6px);
+  pointer-events:none;
+}
+.platform-label.ios{
+  background:rgba(29,110,245,.85);
+  color:#fff;
+  border:1px solid rgba(77,148,255,.6);
+  box-shadow:0 2px 8px rgba(29,110,245,.4);
+}
+.platform-label.android{
+  background:rgba(0,180,80,.85);
+  color:#fff;
+  border:1px solid rgba(0,220,100,.6);
+  box-shadow:0 2px 8px rgba(0,180,80,.4);
+}
+.platform-label.pc{
+  background:rgba(150,80,245,.85);
+  color:#fff;
+  border:1px solid rgba(180,120,255,.6);
+  box-shadow:0 2px 8px rgba(150,80,245,.4);
+}
+
+/* IMAGE */
+.product-image{
+  width:100%;height:110px;
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:12px;
+  background:linear-gradient(135deg,rgba(29,110,245,.1),rgba(0,212,255,.05));
+  position:relative;
+}
+
+.product-image img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:.5s cubic-bezier(.25,.8,.25,1);
+  filter:brightness(.9);
+}
+
+/* image fallback placeholder */
+.product-image img.img-error{
+  display:none;
+}
+
+.product-image::before{
+  content:attr(data-label);
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  color:rgba(29,110,245,.4);
+  letter-spacing:2px;
+  z-index:0;
+}
+
+.card:hover .product-image img{
+  transform:scale(1.08);
+  filter:brightness(1.05);
+}
+
+.product-image::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,13,26,.6),transparent 50%);
+  z-index:1;
+}
+
+/* TITLE */
+.card h4{
+  font-size:.85rem;
+  font-weight:700;
+  margin-bottom:6px;
+  letter-spacing:.3px;
+  position:relative;z-index:1;
+}
+
+.card > p{
+  color:var(--text2);
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:14px;
+  flex:1;
+  position:relative;z-index:1;
+}
+
+/* SELECT */
+.package-select{
+  width:100%;
+  padding:9px 10px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:11px;
+  outline:none;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:.25s;
+  position:relative;z-index:1;
+}
+
+.package-select:focus{
+  border-color:rgba(29,110,245,.5);
+  background:rgba(29,110,245,.06);
+}
+.package-select option{background:#0b1122;}
+
+
+
+/* BUTTON */
+.buy-btn{
+  width:100%;
+  border:none;
+  border-radius:10px;
+  padding:10px;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:11px;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+  z-index:1;
+}
+
+.buy-btn::before{
+  content:'';
+  position:absolute;top:0;left:-100%;
+  width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
+  transition:.5s;
+}
+
+.buy-btn:hover{
+  box-shadow:0 0 30px rgba(29,110,245,.7);
+  transform:scale(1.02);
+}
+
+.buy-btn:hover::before{left:100%;}
+
+.buy-btn:active{transform:scale(.97);}
+
+/* ── TOAST NOTIFICATION ── */
+.toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:rgba(8,13,26,.95);
+  border:1px solid rgba(29,110,245,.3);
+  backdrop-filter:blur(20px);
+  border-radius:14px;
+  padding:12px 22px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--text);
+  z-index:9999;
+  transition:.4s cubic-bezier(.34,1.56,.64,1);
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.error{border-color:rgba(245,80,80,.4);color:#ff6b6b;}
+.toast.success{border-color:rgba(0,229,160,.4);color:var(--green);}
+
+/* ── FOOTER ── */
+footer{
+  padding:28px 7%;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--text2);
+  font-size:12px;
+  position:relative;
+}
+
+footer::before{
+  content:'';
+  position:absolute;top:0;left:50%;
+  transform:translateX(-50%);
+  width:200px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--blue),transparent);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:99px;}
+
+/* ── MOBILE ── */
+/* FIX: "17pxpx" → "17px", "150Kpx" → "150px" */
+@media(max-width:640px){
+  header{padding:17px 5%;}
+  .logo-name{font-size:1.2rem;}
+  .hero{padding:15px 5% 40px;}
+  .hero h2{font-size:2rem;}
+  .stats{gap:24px;}
+  .stat-num{font-size:1.3rem;}
+  .products,.tabs-wrap{padding-left:5%;padding-right:5%;}
+  .product-grid{gap:8px;grid-template-columns:repeat(3,1fr);}
+  .product-image{height:90px;}
+  .card{padding:8px;border-radius:14px;}
+  .card h4{font-size:.72rem;}
+  .card>p{font-size:10px;}
+  .package-select,.buy-btn{font-size:10px;padding:8px 6px;}
+  .tab-btn{padding:10px 20px;font-size:.8rem;}
+  .platform-label{font-size:8px;padding:2px 6px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+<canvas id="canvas"></canvas>
+<div class="bg-grid"></div>
+
+<div class="wrapper">
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <img src="tarz.jpg" alt="Tarz" onerror="this.classList.add('img-error')">
+    </div>
+    <div>
+      <div class="logo-name">TARZ STORE</div>
+      <div class="logo-sub">Premium Digital Shop</div>
+    </div>
+  </div>
+
+  <div class="status-pill">
+    <div class="dot"></div>
+    ONLINE
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Produk<br>Premium Terbaik</h2>
+  <p>Kualitas terjamin, harga terjangkau, proses cepat dan aman terpercaya.</p>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" data-count="2500" data-suffix="+">0+</div>
+      <div class="stat-label">Pembeli</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-count="99" data-suffix="%">0%</div>
+      <div class="stat-label">Kepuasan</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs" id="tabsContainer">
+    <div class="tab-indicator" id="tabIndicator"></div>
+    <button class="tab-btn active" data-tab="cheat">⚡ Cheat</button>
+    <button class="tab-btn" data-tab="joki">🏆 Joki</button>
+    <button class="tab-btn" data-tab="jasaedit">🎨 Jasa Edit</button>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products">
+
+  <!-- CHEAT TAB -->
+  <div class="tab-content active" id="cheat">
+    <div class="product-grid">
+
+      <!-- DRIP -->
+      <div class="card">
+        <div class="product-image" data-label="DRIP">
+          <span class="platform-label android">NO ROOT</span>
+          <img src="drip.jpg" alt="Drip Client" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Drip Client</h4>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="17K">1 Hari — Rp 17.000</option>
+          <option value="32K">3 Hari — Rp 32.000</option>
+          <option value="62K">7 Hari — Rp 62.000</option>
+          <option value="150K">30 Hari — Rp 150.000</option>
+        </select>
+        <button class="buy-btn" onclick="order(this)">Beli Sekarang </button>
+      </div>
+
+      <!-- BR MODS -->
+      <div class="card">
+        <div class="product-image" data-label="BR MODS">
+          <span class="platform-label pc">ROOT</span>
+          <img src="br.jpg" alt="BR Mods" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Br Mods</h4>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="15K">1 hari — Rp 15.000</option>
+          <option value="45K">7 hari — Rp 45.000</option>
+          <option value="150K">30 hari — Rp 150.000</option>
+        </select>
+        <button class="buy-btn" onclick="order(this)">Beli Sekarang </button>
+      </div>
+
+      <!-- FLO -->
+      <div class="card">
+        <div class="product-image" data-label="FLO">
+          <span class="platform-label ios">IOS</span>
+          <img src="flo.jpg" alt="Fluorite" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Fluorite</h4>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="1K">1 hari — Rp 50.000</option>
+          <option value="5K">7 hari — Rp 150.000</option>
+          <option value="10K">30 hari — Rp 350.000</option>
+        </select>
+        <button class="buy-btn" onclick="order(this)">Beli Sekarang </button>
+      </div>
+      
+            <!-- DRIP ROOT -->
+      <div class="card">
+        <div class="product-image" data-label="DRIP">
+                    <span class="platform-label pc">ROOT</span>
+          <img src="drip.jpg" alt="Drip Client" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Drip Client Root</h4>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="15K">1 Hari — Rp 20.000</option>
+          <option value="65K">7 Hari — Rp 70.000</option>
+          <option value="150K">30 Hari — Rp 160.000</option>
+        </select>
+        <button class="buy-btn" onclick="order(this)">Beli Sekarang </button>
+      </div>
+
+      <!-- HG -->
+      <div class="card">
+        <div class="product-image" data-label="HG">
+          <span class="platform-label pc">CLOSE</span>
+          <img src="hg.jpg" alt="Hg Cheat" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Hg Cheat</h4>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="50K">1 Hari — Rp 17.000</option>
+          <option value="100K">7 Hari — Rp 40.000</option>
+          <option value="100K">10 Hari — Rp 60.000</option>
+        </select>
+        <button class="buy-btn" onclick="order(this)">Beli Sekarang </button>
+      </div>
+
+      <!-- HOOK -->
+      <div class="card">
+        <div class="product-image" data-label="HOOK">
+          <span class="platform-label ios">CLOSE</span>
+          <img src="pr.jpg" alt="Prime Hook" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Prime Hook</h4>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="15K">1 Hari — Rp 15.000</option>
+          <option value="65K">3 Hari — Rp 25.000</option>
+          <option value="150K">7 Hari — Rp 50.000</option>
+        </select>
+        <button class="buy-btn" onclick="order(this)">Beli Sekarang </button>
+      </div>
+
+      <!-- PATO -->
+      <div class="card">
+        <div class="product-image" data-label="PATO">
+          <span class="platform-label android">CLOSE</span>
+          <img src="pt.jpg" alt="Pato Team Orange" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Pato Team</h4>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="15K">3 Hari — Rp 30.000</option>
+          <option value="65K">7 Hari — Rp 70.000</option>
+          <option value="150K">30 Hari — Rp 180.000</option>
+        </select>
+        <button class="buy-btn" onclick="order(this)">Beli Sekarang </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JOKI TAB -->
+  <div class="tab-content" id="joki">
+    <div class="product-grid">
+
+      <!-- BINTANG -->
+      <!-- FIX: harga "1K" value dan label tidak konsisten, diseragamkan -->
+      <div class="card">
+        <div class="product-image" data-label="CSR">
+          <span class="platform-label ios">OPEN</span>
+          <img src="csr.jpg" alt="Joki Gendong CSR" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Joki Gendong CSR</h4>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="1K">1 ⭐ — Rp 1.000</option>
+          <option value="10K">11 ⭐ — Rp 10.000</option>
+          <option value="20K">22 ⭐ — Rp 20.000</option>
+          <option value="30K">33 ⭐ — Rp 30.000</option>
+          <option value="40K">44 ⭐ — Rp 40.000</option>
+          <option value="50K">55 ⭐ — Rp 50.000</option>
+        </select>
+        <button class="buy-btn" onclick="order(this)">Order Sekarang </button>
+      </div>
+
+      <!-- PUSH RANK -->
+      <!-- FIX: "1 gmae" → "1 game" -->
+      <div class="card">
+        <div class="product-image" data-label="BR RANK">
+          <span class="platform-label pc">CLOSE</span>
+          <img src="rank.jpg" alt="Push Rank" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Joki Gendong BR</h4>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="25K">1 game — Rp 2.000</option>
+        </select>
+        <button class="buy-btn" onclick="order(this)">Order Sekarang </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JASA EDIT TAB -->
+  <div class="tab-content" id="jasaedit">
+    <div class="product-grid">
+
+      <!-- HD FOTO -->
+      <div class="card">
+        <div class="product-image" data-label="HD FOTO">
+                      <span class="platform-label pc">CLOSE</span>
+          <img src="jj.jpg" alt="HD Foto" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>HD Foto</h4>
+        <p>Edit foto jadi HD jernih dan tajam. Hasil profesional, proses cepat dan rapi.</p>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="5K">2 Foto — Rp 1.000</option>
+          <option value="20K">5 Foto — Rp 2.000</option>
+        </select>
+
+      </div>
+
+      <!-- JASA JJ -->
+      <div class="card">
+        <div class="product-image" data-label="JASA JJ">
+                      <span class="platform-label pc">CLOSE</span>
+          <img src="jj.jpg" alt="Jasa JJ" onerror="this.classList.add('img-error')">
+        </div>
+        <h4>Jasa JJ</h4>
+        <p>Jasa edit JJ berkualitas tinggi, hasil bersih dan profesional sesuai request.</p>
+        <select class="package-select">
+          <option value="" selected disabled>Pilih Paket</option>
+          <option value="10K">Basic — Rp 2.000</option>
+          <option value="25K">Premium — Rp 5.000</option>
+        </select>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 <strong style="color:var(--blue2)">Tarz Store</strong> — All Rights Reserved
+</footer>
+
+</div><!-- /wrapper -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── CANVAS AMBIENT ── */
+(function(){
+  const c=document.getElementById('canvas');
+  const ctx=c.getContext('2d');
+  let W,H,orbs=[];
+
+  function resize(){
+    W=c.width=window.innerWidth;
+    H=c.height=window.innerHeight;
+  }
+
+  function Orb(){
+    this.x=Math.random()*W;
+    this.y=Math.random()*H;
+    this.r=Math.random()*300+200;
+    this.dx=(Math.random()-.5)*.15;
+    this.dy=(Math.random()-.5)*.15;
+    this.hue=Math.random()>0.5?220:195;
+  }
+
+  Orb.prototype.draw=function(){
+    const g=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.r);
+    g.addColorStop(0,`hsla(${this.hue},85%,55%,0.07)`);
+    g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fill();
+    this.x+=this.dx; this.y+=this.dy;
+    if(this.x<-this.r||this.x>W+this.r) this.dx*=-1;
+    if(this.y<-this.r||this.y>H+this.r) this.dy*=-1;
+  };
+
+  resize();
+  window.addEventListener('resize',resize);
+  orbs=[new Orb(),new Orb(),new Orb()];
+
+  (function loop(){
+    ctx.clearRect(0,0,W,H);
+    orbs.forEach(o=>o.draw());
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ── SLIDING TAB INDICATOR ── */
+function updateIndicator(activeBtn){
+  const indicator=document.getElementById('tabIndicator');
+  const container=document.getElementById('tabsContainer');
+  const rect=activeBtn.getBoundingClientRect();
+  const parentRect=container.getBoundingClientRect();
+  indicator.style.left=(rect.left - parentRect.left)+'px';
+  indicator.style.width=rect.width+'px';
+}
+
+// init indicator position
+requestAnimationFrame(()=>{
+  const activeBtn=document.querySelector('.tab-btn.active');
+  if(activeBtn) updateIndicator(activeBtn);
+});
+
+/* ── TABS ── */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    updateIndicator(btn);
+    const target=document.getElementById(btn.dataset.tab);
+    target.classList.add('active');
+    // re-observe cards in the newly visible tab
+    target.querySelectorAll('.card').forEach((card,i)=>{
+      card.classList.remove('visible');
+      card.style.animationDelay='';
+      setTimeout(()=>{
+        card.style.animationDelay=`${i*.08}s`;
+        card.classList.add('visible');
+      },10);
+    });
+  });
+});
+
+
+
+/* ── TOAST ── */
+let toastTimer;
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast '+(type||'');
+  clearTimeout(toastTimer);
+  requestAnimationFrame(()=>{
+    t.classList.add('show');
+    toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+  });
+}
+
+/* ── ORDER HANDLER ── */
+function order(btn){
+  const card=btn.closest('.card');
+  const sel=card.querySelector('select');
+  const product=card.querySelector('h4').textContent;
+  const paket=sel.options[sel.selectedIndex];
+
+  if(!paket||!paket.value){
+    sel.style.borderColor='rgba(245,80,80,.6)';
+    sel.style.background='rgba(245,80,80,.05)';
+    setTimeout(()=>{
+      sel.style.borderColor='';
+      sel.style.background='';
+    },1200);
+    showToast('⚠️ Pilih paket terlebih dahulu!','error');
+    return;
+  }
+
+  showToast('✅ Mengalihkan ke WhatsApp...','success');
+  const msg=`Halo Tarz Store! Saya mau order:\n\n*Produk:* ${product}\n*Paket:* ${paket.text.trim()}\n\nMohon diproses ya, terima kasih 🙏`;
+  setTimeout(()=>{
+    window.open('https://wa.me/6287765230759?text='+encodeURIComponent(msg),'_blank');
+  },500);
+}
+
+/* ── STAGGERED CARD ANIMATION (FIX: delay dihitung per-batch, bukan per-entry global) ── */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      // get sibling index within the grid
+      const siblings=Array.from(e.target.parentElement.children);
+      const i=siblings.indexOf(e.target);
+      e.target.style.animationDelay=`${i*.09}s`;
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:.08});
+
+document.querySelectorAll('.card').forEach(c=>observer.observe(c));
+
+/* ── STAT COUNTER ANIMATION ── */
+function animateCount(el){
+  const target=parseInt(el.dataset.count);
+  const suffix=el.dataset.suffix||'';
+  const duration=1200;
+  const start=performance.now();
+  function update(now){
+    const progress=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-progress,3);
+    el.textContent=Math.round(ease*target)+suffix;
+    if(progress<1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const statObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      animateCount(e.target);
+      statObserver.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+
+document.querySelectorAll('[data-count]').forEach(el=>statObserver.observe(el));
+
+/* ── WINDOW RESIZE: update tab indicator ── */
+window.addEventListener('resize',()=>{
+  const activeBtn=document.querySelector('.tab-btn.active');
+  if(activeBtn) updateIndicator(activeBtn);
+});
+</script>
+</body>
+</html>
